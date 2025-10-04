@@ -64,6 +64,7 @@ const roleBasedRoutes: Record<string, Set<string>> = {
 
 // Add paths that don't require authentication
 const publicPaths = new Set([
+  '/',
   '/login',
   '/register',
   '/_next',
@@ -80,7 +81,7 @@ export default function AuthCheck({ children }: { children: React.ReactNode }) {
     if (loading) return;
 
     // Check if the path is public
-    if (publicPaths.has(pathname) || pathname.startsWith('/_next')) {
+    if (!pathname || publicPaths.has(pathname) || pathname.startsWith('/_next')) {
       return;
     }
 

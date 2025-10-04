@@ -1,4 +1,10 @@
 /** @type {import('next').NextConfig} */
+const withPWA = require('next-pwa')({
+  dest: 'public',
+  register: true,
+  skipWaiting: true,
+});
+
 const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
@@ -8,7 +14,7 @@ const nextConfig = {
     // Always avoid bundling undici
     config.resolve.alias['undici'] = false;
     return config;
-  }
+  },
 };
 
-module.exports = nextConfig;
+module.exports = withPWA(nextConfig);
